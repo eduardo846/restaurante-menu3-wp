@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurante Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>🍕 Restaurante Premium</h1>
+  </header>
+
+  <div class="hero"></div>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Categorías</h3>
+
+      <ul class="desktop-categories">
+        <li onclick="filtrarProductos('all')">Todos</li>
+        <li onclick="filtrarProductos('pizza')">Pizzas</li>
+        <li onclick="filtrarProductos('sandwich')">Sándwiches</li>
+        <li onclick="filtrarProductos('entrada')">Entradas</li>
+        <li onclick="filtrarProductos('especial')">Especiales</li>
+      </ul>
+
+      <select class="mobile-categories" onchange="filtrarProductos(this.value)">
+        <option value="all">Todos</option>
+        <option value="pizza">Pizzas</option>
+        <option value="sandwich">Sándwiches</option>
+        <option value="entrada">Entradas</option>
+        <option value="especial">Especiales</option>
+      </select>
+    </aside>
+
+    <!-- PRODUCTOS -->
+    <main class="products">
+
+      <div class="card" data-category="pizza">
+        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h4>Pizza Familiar</h4>
+          <p>Mozzarella y pepperoni.</p>
+          <div class="price">$38.000</div>
+          <button class="btn" onclick="verIngredientes('Pizza Familiar','Mozzarella, pepperoni, salsa artesanal')">
+            Ver ingredientes
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-category="sandwich">
+        <img src="https://images.unsplash.com/photo-1619096252214-ef06c45683e3?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h4>Sándwich Clásico</h4>
+          <p>Jamón y queso.</p>
+          <div class="price">$18.900</div>
+          <button class="btn" onclick="verIngredientes('Sándwich Clásico','Pan artesanal, jamón, queso, lechuga')">
+            Ver ingredientes
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-category="entrada">
+        <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h4>Papas Fritas</h4>
+          <p>Crujientes y doradas.</p>
+          <div class="price">$9.000</div>
+          <button class="btn" onclick="verIngredientes('Papas Fritas','Papa fresca, sal, aceite vegetal')">
+            Ver ingredientes
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-category="especial">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h4>Hamburguesa Especial</h4>
+          <p>Carne premium.</p>
+          <div class="price">$25.000</div>
+          <button class="btn" onclick="verIngredientes('Hamburguesa Especial','Pan brioche, carne, queso, tocineta')">
+            Ver ingredientes
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    📍 Cúcuta - Colombia | 📞 300 000 0000
+  </footer>
+
+  <!-- MODAL PREMIUM -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal()">&times;</span>
+
+      <h3 id="modalTitulo"></h3>
+      <p class="modal-desc">Ingredientes:</p>
+      <ul id="listaIngredientes" class="ingredientes-list"></ul>
+
+      <a id="btnWhatsapp" target="_blank" class="btn-whatsapp">
+        🟢 Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- BOTÓN WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/573001234567?text=Hola%20quiero%20hacer%20un%20pedido" class="whatsapp-float" target="_blank">
+    🟢
+  </a>
+
+  <script>
+    function filtrarProductos(categoria) {
+      const productos = document.querySelectorAll(".card");
+
+      productos.forEach(producto => {
+        if (categoria === "all") {
+          producto.style.display = "block";
+        } else {
+          producto.style.display =
+            producto.dataset.category === categoria ? "block" : "none";
+        }
+      });
+    }
+
+    function verIngredientes(nombre, ingredientes) {
+
+      document.getElementById("modalTitulo").innerText = nombre;
+
+      const lista = document.getElementById("listaIngredientes");
+      lista.innerHTML = "";
+
+      const ingredientesArray = ingredientes.split(",");
+
+      ingredientesArray.forEach(item => {
+        const li = document.createElement("li");
+        li.innerText = "🍴 " + item.trim();
+        lista.appendChild(li);
+      });
+
+      const mensaje = `Hola, quiero pedir ${nombre}`;
+      const url = `https://wa.me/573001234567?text=${encodeURIComponent(mensaje)}`;
+
+      document.getElementById("btnWhatsapp").href = url;
+
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function (event) {
+      const modal = document.getElementById("modal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+
+</html>
